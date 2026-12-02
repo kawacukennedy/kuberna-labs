@@ -10,7 +10,14 @@
     "test": "vitest run",
     "test:watch": "vitest"
   },
-  "keywords": ["elizaos", "kuberna", "plugin", "ai-agent", "x402", "cross-chain"],
+  "keywords": [
+    "elizaos",
+    "kuberna",
+    "plugin",
+    "ai-agent",
+    "x402",
+    "cross-chain"
+  ],
   "publishConfig": {
     "access": "public"
   },
