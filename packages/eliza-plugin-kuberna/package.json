@@ -1,0 +1,33 @@
+{
+  "name": "@kuberna/eliza-plugin",
+  "version": "1.0.0",
+  "description": "elizaOS plugin for Kuberna Labs - enables AI agents to use Kuberna SDK for cross-chain intents and x402 payments",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "elizaos",
+    "kuberna",
+    "plugin",
+    "ai-agent",
+    "x402",
+    "cross-chain"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@kuberna/sdk": "^1.0.5",
+    "eliza": "^0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.24",
+    "typescript": "^5.3.3",
+    "vitest": "^4.1.8"
+  }
+}
