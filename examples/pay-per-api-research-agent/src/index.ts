@@ -1,5 +1,6 @@
 import { ethers } from 'ethers';
 import * as dotenv from 'dotenv';
+import { KubernaSDK } from '@kuberna/sdk';
 
 // Load environment variables
 dotenv.config();
@@ -40,13 +41,14 @@ async function main() {
     );
     console.log(`Contract loaded at: ${process.env.X402_PAYMENT_ADDRESS}\n`);
 
-    // 4. Initialize SDK with x402
-    const sdkApiKey = process.env.SDK_API_KEY || 'your-api-key';
+    // 4. Initialize SDK
+    const sdk = new KubernaSDK({ apiKey: process.env.SDK_API_KEY || 'your-api-key' });
+
+    // 5. Connect Kite wallet
     const kiteConnected = await sdk.kite.connectWallet(wallet.address);
+    console.log('Kite wallet connected:', kiteConnected.kiteWalletAddress);
 
-    console.log('Kite wallet connected:', kiteConnected.kiteDid);
-
-    // 5. Create spending session for research agent
+    // 6. Create spending session for research agent
     const session = await sdk.kite.createSession({
       agentId: 'research-agent-1',
       taskSummary: 'Daily market research and analysis',
@@ -56,24 +58,22 @@ async function main() {
     });
 
     console.log('Spending session created:', session.sessionId);
-    console.log('Max per tx:', session.maxAmountPerTx);
-    console.log('Max total:', session.maxTotalAmount);
-    console.log('TTL:', session.ttl);
+    console.log('Status:', session.status);
+    console.log('Remaining budget:', session.remainingBudget);
 
-    // 6. Create x402 payment for API call
+    // 7. Create x402 payment for API call
     const payment = await sdk.kite.createX402Payment({
       sessionId: session.sessionId,
-      agentKiteDid: kiteConnected.kiteDid,
-      amount: 25,
+      agentKiteDid: kiteConnected.kiteWalletAddress,
+      amount: '25',
       asset: 'USDC',
       network: 'base',
     });
 
     console.log('x402 payment created:', payment.kitePaymentId);
-    console.log('Amount:', payment.amount);
-    console.log('Asset:', payment.asset);
+    console.log('Payment ID:', payment.paymentId);
 
-    // 7. Settle the payment (simulated - would need proper signature in production)
+    // 8. Settle the payment (simulated - would need proper signature in production)
     console.log('Payment ready for settlement under session limits');
 
     console.log('Example completed successfully!');
