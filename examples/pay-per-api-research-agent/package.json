@@ -1,0 +1,18 @@
+{
+  "name": "pay-per-api-research-agent",
+  "version": "1.0.0",
+  "description": "Kuberna Labs example: Pay-per-API research agent using x402",
+  "main": "dist/src/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/src/index.js"
+  },
+  "dependencies": {
+    "ethers": "^6.0.0",
+    "dotenv": "^16.0.0",
+    "@kuberna/sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

@@ -1,26 +1,47 @@
 <div align="center">
 
-# ⚡ Kuberna Labs
+# Kuberna Labs
 
 **The Full-Stack Platform for Agentic Web3.** Build, deploy, certify, and monetize autonomous AI agents that execute real work across decentralized networks.
 
-[![CI Status](https://img.shields.io/github/actions/workflow/status/kawacukennedy/kuberna-labs/ci.yml?branch=main&label=CI&logo=github)](https://github.com/kawacukennedy/kuberna-labs/actions)
-[![GitHub Stars](https://img.shields.io/github/stars/kawacukennedy/kuberna-labs?style=flat&logo=github)](https://github.com/kawacukennedy/kuberna-labs/stargazers)
-[![NPM Version](https://img.shields.io/npm/v/@kuberna/sdk?label=SDK&logo=npm)](https://www.npmjs.com/package/@kuberna/sdk)
+[![CI Status](https://img.shields.io/github/actions/workflow/status/kawacukennedy/kuberna-labs/ci.yml?branch=main)](https://github.com/kawacukennedy/kuberna-labs/actions)
+[![GitHub Stars](https://img.shields.io/github/stars/kawacukennedy/kuberna-labs?style=flat)](https://github.com/kawacukennedy/kuberna-labs/stargazers)
+[![NPM Version](https://img.shields.io/npm/v/@kuberna/sdk)](https://www.npmjs.com/package/@kuberna/sdk)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.3-3178C6?logo=typescript)](https://www.typescriptlang.org/)
-[![Solidity](https://img.shields.io/badge/Solidity-^0.8.20-363636?logo=solidity)](https://soliditylang.org/)
-[![Conformance](https://img.shields.io/badge/Conformance-20%2F20-6f42c1)](./CONFORMANCE.md)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.3-3178C6)](https://www.typescriptlang.org/)
+[![Solidity](https://img.shields.io/badge/Solidity-^0.8.20-363636)](https://soliditylang.org/)
+[![Conformance](https://img.shields.io/badge/Conformance-20/20-6f42c1)](./CONFORMANCE.md)
 
 <br/>
 
-> ### ⭐ Star us — we ship proof, not promises. Every star funds the next public milestone.
+> ### Star us — we ship proof, not promises. Every star funds the next public milestone.
 >
 > Live benchmark: **128/128 x402 payments settled · 20/20 conformance vectors passing · 7/7 SilentVerify E2E**
 
 [![Star History](/docs/assets/star-history.svg)](https://star-history.com/#kawacukennedy/kuberna-labs&Date)
 
 > **Market signal (Tollbeam survey of the [public x402 registry](https://docs.x402.org/extensions/bazaar), Sep 2026):** ~16,000 listed resources — **batch settlement = 47 listings across 8 hosts (≈0.3%)**; exact settlement = 2,067 across 8 hosts. Batch is real; **exact is the production requirement.**
+
+---
+
+## 5-Line Quick Start (SDK Only — No Full Stack)
+
+Install the SDK in 10 seconds and run your first agent — no backend, no frontend, no contracts required:
+
+```bash
+npm install @kuberna/sdk
+```
+
+```typescript
+import { KubernaSDK } from '@kuberna/sdk';
+const sdk = new KubernaSDK({ apiKey: 'your-key' });
+const intent = await sdk.intent.parse('swap 1 ETH for USDC on Base');
+await sdk.intent.create({ task: intent.task, budget: '10', deadline: 3600 });
+```
+
+> **Platform vs. SDK:** The SDK (`@kuberna/sdk`) talks to our hosted API. The full monorepo (`backend/`, `frontend/`, `contracts/`) is for self-hosting and extending the platform. Most developers only need the SDK.
+
+---
 
 </div>
 
@@ -193,9 +214,9 @@ User Task ("swap 1 ETH for USDC on Solana")
 - **🔒 On-Chain Escrow** — Secure settlement with dispute resolution
 - **🌉 Cross-Chain Intents** — Multi-chain task creation and bidding marketplace
 - **💸 x402 Payments** — Agent-controlled micro-payments via Tollbeam rail (EIP-3009)
-- **🛡️ SilentVerify** — Post-quantum certificate issuance for agents and chain state
+- **SilentVerify** — Post-quantum certificate issuance for agents and chain state
 - **🖥️ TEE Support** — Intel SGX enclave provisioning for secure execution
-- **⭐ Reputation System** — On-chain agent reputation with ERC-8004 alignment
+- **Reputation System** — On-chain agent reputation with ERC-8004 alignment
 - **🧠 Local AI** — Zero-dependency intent parser with RAG memory (no API key required)
 
 ---
@@ -267,18 +288,18 @@ kuberna-labs/
 
 We welcome contributions! See our [Contributing Guide](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) to get started.
 
-- 🎯 **Good first issues:** [`good first issue`](https://github.com/kawacukennedy/kuberna-labs/labels/good%20first%20issue)
+- **Good first issues:** [`good first issue`](https://github.com/kawacukennedy/kuberna-labs/labels/good%20first%20issue)
 - 🐛 **Report a bug:** [Open an issue](https://github.com/kawacukennedy/kuberna-labs/issues/new?labels=bug&template=bug_report.md)
-- 💡 **Suggest a feature:** [Submit a feature request](https://github.com/kawacukennedy/kuberna-labs/issues/new?labels=enhancement&template=feature_request.md)
+- **Suggest a feature:** [Submit a feature request](https://github.com/kawacukennedy/kuberna-labs/issues/new?labels=enhancement&template=feature_request.md)
 
 ---
 
 ## Community
 
-- **💬 Discord:** [Join the server](https://discord.gg/MZvNuhpXu)
-- **🐦 X (Twitter):** [@Arnaud_Kennedy](https://x.com/Arnaud_Kennedy)
-- **💬 GitHub Discussions:** [Join the conversation](https://github.com/kawacukennedy/kuberna-labs/discussions)
-- **🛡️ Security:** Report vulnerabilities to [security@kubernalabs.com](mailto:security@kubernalabs.com)
+- **Discord:** [Join the server](https://discord.gg/MZvNuhpXu)
+- **X (Twitter):** [@Arnaud_Kennedy](https://x.com/Arnaud_Kennedy)
+- **GitHub Discussions:** [Join the conversation](https://github.com/kawacukennedy/kuberna-labs/discussions)
+- **Security:** Report vulnerabilities to [security@kubernalabs.com](mailto:security@kubernalabs.com)
 
 ### Contributors
 
@@ -300,7 +321,7 @@ MIT — see [LICENSE](./LICENSE).
 <p align="center">
   <strong>Made with ❤️ by the Kuberna Labs team</strong>
   <br/>
-  <a href="https://github.com/kawacukennedy/kuberna-labs">⭐ star it on GitHub</a> ·
+  <a href="https://github.com/kawacukennedy/kuberna-labs">star it on GitHub</a> ·
   <a href="https://www.npmjs.com/package/@kuberna/sdk">install the SDK</a> ·
   <a href="./CONFORMANCE.md">read the conformance evidence</a>
 </p>

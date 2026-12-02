@@ -63,4 +63,6 @@ export const blockchainListenerConfig = {
   pollInterval: parseInt(process.env.POLL_INTERVAL || "60000", 10),
   confirmations: parseInt(process.env.REQUIRED_CONFIRMATIONS || "3", 10),
   natsUrl: process.env.NATS_URL || "nats://localhost:4222",
+  lookbackBlocks: parseInt(process.env.POLYGON_LOOKBACK_BLOCKS || "50000", 10),
+  maxBlockRange: parseInt(process.env.POLYGON_MAX_BLOCK_RANGE || "10000", 10),
 };
