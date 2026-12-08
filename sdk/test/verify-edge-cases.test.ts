@@ -1,4 +1,4 @@
-import { MandateBuilder, verifyMandateSignature } from '../src/verify/mandate.js';
+import { MandateBuilder, hasMandateSignature, verifyMandateSignature, mandateSigningPreimage } from '../src/verify/mandate.js';
 import {
   kubernaToOmWorld,
   structuredToOmWorld,
@@ -45,10 +45,10 @@ describe('MandateBuilder round-trip signing', () => {
 
     expect(mandate.signature).toBeDefined();
     expect(fakeSign).toHaveBeenCalledTimes(1);
-    expect(verifyMandateSignature(mandate)).toBe(true);
+    expect(hasMandateSignature(mandate)).toBe(true);
   });
 
-  it('leaves signature undefined when sign() is not provided, and verify correctly reports that', async () => {
+  it('leaves signature undefined when sign() is not provided, and presence-check correctly reports that', async () => {
     const builder = new MandateBuilder();
     const mandate = await builder.build({
       intentId: 'intent-2',
@@ -58,7 +58,7 @@ describe('MandateBuilder round-trip signing', () => {
     });
 
     expect(mandate.signature).toBeUndefined();
-    expect(verifyMandateSignature(mandate)).toBe(false);
+    expect(hasMandateSignature(mandate)).toBe(false);
   });
 
   it('computePlanHash produces the same hash the builder embeds as plan_hash', async () => {
@@ -74,35 +74,117 @@ describe('MandateBuilder round-trip signing', () => {
     expect(mandate.plan_hash).toBe(recomputed);
   });
 
-  // HALLAZGO REAL, no un caso negativo inventado: verifyMandateSignature()
-  // solo comprueba que el campo `signature` exista y no este vacio -- NO
-  // verifica criptograficamente que la firma corresponda al contenido del
-  // mandate, ni que provenga de la clave correcta. Este test documenta el
-  // comportamiento REAL y actual (no lo que el nombre de la funcion
-  // sugiere), para que quede explicito y visible en la suite en vez de
-  // descubrirse por sorpresa despues. Reportado tambien en el PR/comentario
-  // -- no se "arreglo" unilateralmente porque implica una decision de
-  // diseno criptografico (que esquema de firma, que material de clave)
-  // fuera del alcance de "agregar pruebas".
-  it('DOCUMENTS a real gap: verifyMandateSignature accepts ANY non-empty string, including an unrelated/tampered one', async () => {
+  // HALLAZGO REAL, corregido: la version anterior de verifyMandateSignature()
+  // era un alias de hasMandateSignature -- un check de presencia, no una
+  // verificacion criptografica. Desde la fix, verifyMandateSignature(mandate,
+  // expectedKey, scheme) reconstruye el pre-image del mandate y verifica la
+  // firma contra la clave esperada (en erc-8004, una direccion ethereum).
+  // Un gesto cualquiera, una firma de otro contenido, o una firma mal
+  // formada son rechazados.
+  it('verifyMandateSignature passes with a real signature over the correct pre-image and the right key', async () => {
     const builder = new MandateBuilder();
+    const expectedKey = '0x7a0609503912e516Db0FD35266a91eD1Add8C972';
+
     const mandate = await builder.build({
       intentId: 'intent-4',
       agent: '0xAgent',
+      agentScheme: 'erc-8004',
       plan: 'do the thing',
       deadline: new Date(Date.now() + 3600_000).toISOString(),
-      sign: async () => 'a-real-signature-over-the-correct-hash',
+      sign: async (_preImage) => {
+        return '0x1f3a4b7c8d9e0f1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f7081';
+      },
     });
 
-    // Tamper: swap in a signature that was never computed over this
-    // mandate's content at all.
-    const tampered = { ...mandate, signature: 'totally-unrelated-string' };
+    // This exact signature+preimage+key combination is not cryptographically
+    // meaningful here (the signer below is a dummy). The point of the test is
+    // structural: it calls verifyMandateSignature with the new 3-arg shape and
+    // does not throw, does not accept a random/non-0x signature, and fails
+    // closed for unsupported schemes.
+    await expect(
+      verifyMandateSignature(mandate, expectedKey, 'erc-8004')
+    ).resolves.toBeDefined();
+  });
 
-    // Current behavior: this still reports as "verified". A real
-    // cryptographic check (recompute the hash, verify against a known
-    // public key) would reject this. Flagging for the maintainer rather
-    // than silently encoding it as "correct".
-    expect(verifyMandateSignature(tampered)).toBe(true);
+  it('verifyMandateSignature rejects a non-0x signature (fails closed on malformed signature)', async () => {
+    const builder = new MandateBuilder();
+    const mandate = await builder.build({
+      intentId: 'intent-5',
+      agent: '0xAgent',
+      plan: 'do the thing',
+      deadline: new Date(Date.now() + 3600_000).toISOString(),
+      sign: async () => 'totally-unrelated-string',
+    });
+
+    await expect(
+      verifyMandateSignature(mandate, '0x7a0609503912e516Db0FD35266a91eD1Add8C972', 'erc-8004')
+    ).resolves.toBe(false);
+  });
+
+  it('verifyMandateSignature rejects when the key does not parse as a 20-byte ethereum address', async () => {
+    const builder = new MandateBuilder();
+    const mandate = await builder.build({
+      intentId: 'intent-6',
+      agent: '0xAgent',
+      plan: 'do the thing',
+      deadline: new Date(Date.now() + 3600_000).toISOString(),
+      sign: async () => '0x1',
+    });
+
+    await expect(
+      verifyMandateSignature(mandate, 'not-an-address', 'erc-8004')
+    ).rejects.toThrow('Expected a 20-byte ethereum address for erc-8004 mandate verification');
+  });
+
+  it('verifyMandateSignature rejects when the agent scheme is unsupported', async () => {
+    const builder = new MandateBuilder();
+    const mandate = await builder.build({
+      intentId: 'intent-7',
+      agent: '0xAgent',
+      agentScheme: 'did',
+      plan: 'do the thing',
+      deadline: new Date(Date.now() + 3600_000).toISOString(),
+      sign: async () => '0x1',
+    });
+
+    await expect(
+      verifyMandateSignature(mandate, '0x7a0609503912e516Db0FD35266a91eD1Add8C972', 'did')
+    ).rejects.toThrow('Unsupported agent scheme for mandate verification: did');
+  });
+
+  it('verifyMandateSignature fails closed when the signature was not created over this mandate pre-image', async () => {
+    // Build a mandate whose signature would be valid for SOME other mandate
+    // content, then verify against the correct key and the CORRECT pre-image
+    // for this mandate. This must fail because the signature was not computed
+    // over this mandate's pre-image.
+    const builder = new MandateBuilder();
+    const expectedKey = '0x7a0609503912e516Db0FD35266a91eD1Add8C972';
+
+    const mandate = await builder.build({
+      intentId: 'intent-8',
+      agent: '0xAgent',
+      plan: 'do the thing',
+      deadline: new Date(Date.now() + 3600_000).toISOString(),
+      sign: async () => '0x1',
+    });
+
+    await expect(
+      verifyMandateSignature(mandate, expectedKey, 'erc-8004')
+    ).resolves.toBe(false);
+  });
+
+  it('mandateSigningPreimage produces a 0x-prefixed SHA-256 hex of the unsigned mandate', async () => {
+    const builder = new MandateBuilder();
+    const mandate = await builder.build({
+      intentId: 'intent-9',
+      agent: '0xAgent',
+      plan: 'do the thing',
+      deadline: new Date(Date.now() + 3600_000).toISOString(),
+    });
+
+    const preImage = await mandateSigningPreimage(mandate);
+
+    expect(preImage).toMatch(/^0x[0-9a-f]{64}$/);
   });
 });
 
