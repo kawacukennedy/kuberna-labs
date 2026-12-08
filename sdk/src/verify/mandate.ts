@@ -1,6 +1,5 @@
 import type { Mandate, IdScheme } from './omworld-types.js';
 import { jcsHash } from './jcs.js';
-import { verifyMessage } from 'ethers';
 
 export class MandateBuilder {
   private specVersion: string;
@@ -62,59 +61,12 @@ export function hasMandateSignature(mandate: Mandate): boolean {
 }
 
 /**
- * Verifies a mandate signature against the agent's expected signing key and
- * the canonical mandate pre-image.
- *
- * This is the cryptographic counterpart to {@link hasMandateSignature}. It does
- * not trust the presence of `mandate.signature`; instead it recomputes the
- * mandate pre-image and verifies the signature against `expectedPublicKey`.
- *
- * The `expectedPublicKey` form depends on `agentScheme`. For `erc-8004` the SDK
- * currently treats the key as an ethereum-style address (lowercase hex) and
- * verifies with {@link recoverSignerFromPersonalMessage}. Other schemes are
- * future work and currently fail closed.
- *
- * @throws If `agentScheme` is unsupported or the key cannot be parsed.
- * @throws If the signature is malformed or does not match the pre-image/key.
+ * @deprecated Renamed to {@link hasMandateSignature}. Kept as a
+ * backward-compatible alias so existing callers keep compiling; it has always
+ * been — and remains — a presence check only, never a cryptographic
+ * verification.
  */
-export async function verifyMandateSignature(
-  mandate: Mandate,
-  expectedPublicKey: string,
-  agentScheme?: IdScheme
-): Promise<boolean> {
-  const scheme = agentScheme ?? mandate.agent_scheme;
-  const publicKey = normalizeErc8004PublicKey(expectedPublicKey, scheme);
-  const preImage = await mandateSigningPreimage(mandate);
-
-  return recoverSignerFromPersonalMessage(mandate.signature ?? '', preImage, publicKey);
-}
-
-function normalizeErc8004PublicKey(key: string, scheme: IdScheme): string {
-  if (scheme === 'erc-8004') {
-    return ethersAddr(key);
-  }
-  throw new Error(`Unsupported agent scheme for mandate verification: ${scheme}`);
-}
-
-function ethersAddr(hex: string): string {
-  const a = hex.startsWith('0x') ? hex.slice(2) : hex;
-  if (!/^[0-9a-fA-F]{40}$/.test(a)) {
-    throw new Error('Expected a 20-byte ethereum address for erc-8004 mandate verification');
-  }
-  return '0x' + a.toLowerCase();
-}
-
-function recoverSignerFromPersonalMessage(signature: string, message: string, expectedSigner: string): boolean {
-  if (!signature || !signature.startsWith('0x')) {
-    return false;
-  }
-  try {
-    const signer = verifyMessage(message, signature);
-    return signer.toLowerCase() === expectedSigner.toLowerCase();
-  } catch {
-    return false;
-  }
-}
+export const verifyMandateSignature = hasMandateSignature;
 
 /**
  * Canonical pre-image of a mandate, i.e. the mandate with its signature

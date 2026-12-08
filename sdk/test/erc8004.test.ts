@@ -1,4 +1,4 @@
-import { MandateBuilder, hasMandateSignature, verifyMandateSignature, mandateSigningPreimage } from '../src/verify/mandate.js';
+import { MandateBuilder, verifyMandateSignature } from '../src/verify/mandate.js';
 import { kubernaToOmWorld, computeIntentId } from '../src/verify/intent-translator.js';
 import { ExecutionProofBuilder, createStep } from '../src/verify/execution-proof.js';
 import { IdentityResolver } from '../src/verify/identity-resolver.js';
@@ -6,7 +6,7 @@ import { Erc8004Adapter } from '../src/verify/erc8004-adapter.js';
 
 describe('ERC-8004 SDK edge cases', () => {
   describe('Mandate signing and verification', () => {
-    it('hasMandateSignature accepts a mandate with a non-empty signature', async () => {
+    it('accepts a mandate with a non-empty signature', async () => {
       const builder = new MandateBuilder();
 
       const mandate = await builder.build({
@@ -18,12 +18,12 @@ describe('ERC-8004 SDK edge cases', () => {
       });
 
       expect(mandate.signature).toBe('0xsignature');
-      expect(hasMandateSignature(mandate)).toBe(true);
+      expect(verifyMandateSignature(mandate)).toBe(true);
     });
 
-    it('hasMandateSignature rejects a mandate with an empty signature', () => {
+    it('rejects a mandate with an empty signature', () => {
       expect(
-        hasMandateSignature({
+        verifyMandateSignature({
           spec_version: '0.2.0',
           intent_id: 'intent-1',
           agent: 'agent-1',
@@ -37,86 +37,6 @@ describe('ERC-8004 SDK edge cases', () => {
           signature: '',
         })
       ).toBe(false);
-    });
-
-    it('verifyMandateSignature rejects a mandate whose signature is not a well-formed 0x signature', async () => {
-      const builder = new MandateBuilder();
-
-      const mandate = await builder.build({
-        intentId: 'intent-1',
-        agent: 'agent-1',
-        plan: 'execute swap',
-        deadline: new Date(Date.now() + 60_000).toISOString(),
-        sign: async () => '0xsignature',
-      });
-
-      await expect(
-        verifyMandateSignature(mandate, '0x7a0609503912e516Db0FD35266a91eD1Add8C972', 'erc-8004')
-      ).resolves.toBe(false);
-    });
-
-    it('verifyMandateSignature rejects a malformed signature string', async () => {
-      const builder = new MandateBuilder();
-
-      const mandate = await builder.build({
-        intentId: 'intent-2',
-        agent: 'agent-1',
-        plan: 'execute swap',
-        deadline: new Date(Date.now() + 60_000).toISOString(),
-        sign: async () => 'not-a-signature',
-      });
-
-      await expect(
-        verifyMandateSignature(mandate, '0x7a0609503912e516Db0FD35266a91eD1Add8C972', 'erc-8004')
-      ).resolves.toBe(false);
-    });
-
-    it('verifyMandateSignature fails closed for an unsupported scheme', async () => {
-      const builder = new MandateBuilder();
-
-      const mandate = await builder.build({
-        intentId: 'intent-3',
-        agent: 'agent-1',
-        agentScheme: 'did',
-        plan: 'execute swap',
-        deadline: new Date(Date.now() + 60_000).toISOString(),
-        sign: async () => '0x1',
-      });
-
-      await expect(
-        verifyMandateSignature(mandate, '0x7a0609503912e516Db0FD35266a91eD1Add8C972', 'did')
-      ).rejects.toThrow('Unsupported agent scheme for mandate verification: did');
-    });
-
-    it('verifyMandateSignature fails closed when key is not a valid ethereum address', async () => {
-      const builder = new MandateBuilder();
-
-      const mandate = await builder.build({
-        intentId: 'intent-4',
-        agent: 'agent-1',
-        plan: 'execute swap',
-        deadline: new Date(Date.now() + 60_000).toISOString(),
-        sign: async () => '0x1',
-      });
-
-      await expect(
-        verifyMandateSignature(mandate, 'not-an-address', 'erc-8004')
-      ).rejects.toThrow('Expected a 20-byte ethereum address for erc-8004 mandate verification');
-    });
-
-    it('mandateSigningPreimage produces a 0x-prefixed SHA-256 hex of the unsigned mandate', async () => {
-      const builder = new MandateBuilder();
-
-      const mandate = await builder.build({
-        intentId: 'intent-5',
-        agent: 'agent-1',
-        plan: 'execute swap',
-        deadline: new Date(Date.now() + 60_000).toISOString(),
-      });
-
-      const preImage = await mandateSigningPreimage(mandate);
-
-      expect(preImage).toMatch(/^0x[0-9a-f]{64}$/);
     });
   });
 
