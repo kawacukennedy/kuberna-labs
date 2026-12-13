@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260">
   <rect width="720" height="260" fill="#fff"/>
-  <text x="60" y="16" font-family="monospace" font-size="14" font-weight="bold" fill="#111">★ 51 stars · kawacukennedy/kuberna-labs</text>
-  <line x1="60" y1="182.7450980392157" x2="700" y2="182.7450980392157" stroke="#eee" stroke-dasharray="3,3"/>
-  <text x="52" y="186.7450980392157" font-family="monospace" font-size="11" fill="#888" text-anchor="end">10</text>
-<line x1="60" y1="145.49019607843138" x2="700" y2="145.49019607843138" stroke="#eee" stroke-dasharray="3,3"/>
-  <text x="52" y="149.49019607843138" font-family="monospace" font-size="11" fill="#888" text-anchor="end">20</text>
-<line x1="60" y1="104.50980392156863" x2="700" y2="104.50980392156863" stroke="#eee" stroke-dasharray="3,3"/>
-  <text x="52" y="108.50980392156863" font-family="monospace" font-size="11" fill="#888" text-anchor="end">31</text>
-<line x1="60" y1="67.25490196078431" x2="700" y2="67.25490196078431" stroke="#eee" stroke-dasharray="3,3"/>
-  <text x="52" y="71.25490196078431" font-family="monospace" font-size="11" fill="#888" text-anchor="end">41</text>
+  <text x="60" y="16" font-family="monospace" font-size="14" font-weight="bold" fill="#111">★ 49 stars · kawacukennedy/kuberna-labs</text>
+  <line x1="60" y1="181.22448979591837" x2="700" y2="181.22448979591837" stroke="#eee" stroke-dasharray="3,3"/>
+  <text x="52" y="185.22448979591837" font-family="monospace" font-size="11" fill="#888" text-anchor="end">10</text>
+<line x1="60" y1="142.44897959183675" x2="700" y2="142.44897959183675" stroke="#eee" stroke-dasharray="3,3"/>
+  <text x="52" y="146.44897959183675" font-family="monospace" font-size="11" fill="#888" text-anchor="end">20</text>
+<line x1="60" y1="107.55102040816327" x2="700" y2="107.55102040816327" stroke="#eee" stroke-dasharray="3,3"/>
+  <text x="52" y="111.55102040816327" font-family="monospace" font-size="11" fill="#888" text-anchor="end">29</text>
+<line x1="60" y1="68.77551020408163" x2="700" y2="68.77551020408163" stroke="#eee" stroke-dasharray="3,3"/>
+  <text x="52" y="72.77551020408163" font-family="monospace" font-size="11" fill="#888" text-anchor="end">39</text>
 <line x1="60" y1="30" x2="700" y2="30" stroke="#eee" stroke-dasharray="3,3"/>
-  <text x="52" y="34" font-family="monospace" font-size="11" fill="#888" text-anchor="end">51</text>
+  <text x="52" y="34" font-family="monospace" font-size="11" fill="#888" text-anchor="end">49</text>
 <text x="60" y="238" font-family="monospace" font-size="11" fill="#888" text-anchor="middle">03/2026</text>
 <text x="380" y="238" font-family="monospace" font-size="11" fill="#888" text-anchor="middle">05/2026</text>
 <text x="700" y="238" font-family="monospace" font-size="11" fill="#888" text-anchor="middle">08/2026</text>
 
-  <polyline fill="none" stroke="#f0ad4e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="60.0,216.3 60.4,212.5 62.2,208.8 62.3,205.1 63.3,201.4 63.9,197.6 64.3,193.9 65.9,190.2 67.2,186.5 67.9,182.7 71.2,179.0 71.6,175.3 107.0,171.6 107.3,167.8 110.3,164.1 111.4,160.4 111.4,156.7 111.4,152.9 111.5,149.2 111.5,145.5 111.6,141.8 112.0,138.0 112.0,134.3 112.0,130.6 112.8,126.9 112.9,123.1 112.9,119.4 113.0,115.7 114.6,112.0 122.1,108.2 127.6,104.5 130.9,100.8 139.3,97.1 164.2,93.3 189.5,89.6 201.9,85.9 247.4,82.2 261.7,78.4 340.3,74.7 346.9,71.0 401.2,67.3 441.1,63.5 475.6,59.8 478.3,56.1 484.0,52.4 531.7,48.6 581.4,44.9 584.3,41.2 651.5,37.5 687.1,33.7 700.0,30.0"/>
+  <polyline fill="none" stroke="#f0ad4e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="60.0,216.1 61.7,212.2 61.8,208.4 62.9,204.5 63.5,200.6 63.9,196.7 66.7,192.9 67.4,189.0 70.7,185.1 71.2,181.2 106.6,177.3 106.9,173.5 109.9,169.6 111.0,165.7 111.0,161.8 111.0,158.0 111.1,154.1 111.1,150.2 111.2,146.3 111.6,142.4 111.6,138.6 111.6,134.7 112.4,130.8 112.4,126.9 112.5,123.1 112.6,119.2 114.2,115.3 121.7,111.4 127.3,107.6 130.5,103.7 138.9,99.8 163.8,95.9 189.1,92.0 201.6,88.2 247.1,84.3 261.4,80.4 340.0,76.5 346.6,72.7 401.0,68.8 441.0,64.9 475.5,61.0 478.2,57.1 483.8,53.3 531.6,49.4 581.4,45.5 584.3,41.6 651.4,37.8 687.1,33.9 700.0,30.0"/>
   <circle cx="700.0" cy="30.0" r="4" fill="#e89217"/>
 </svg>
